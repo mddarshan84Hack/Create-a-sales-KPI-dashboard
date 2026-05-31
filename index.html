@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales KPI Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="dashboard-shell">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="header-copy">
+        <p class="eyebrow">Sales Performance</p>
+        <h1>Sales KPI Dashboard</h1>
+        <p class="header-subtitle">Revenue, profitability, order volume, and regional performance at a glance.</p>
+      </div>
+      <div class="header-summary" aria-label="Dashboard period">
+        <span>FY 2026</span>
+        <strong>Jan - Dec</strong>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Sales KPI summary">
+      <article class="kpi-card kpi-card-sales">
+        <span class="kpi-label">Total Sales</span>
+        <strong id="totalSales">$0</strong>
+        <small>Gross revenue across all orders</small>
+      </article>
+      <article class="kpi-card kpi-card-orders">
+        <span class="kpi-label">Total Orders</span>
+        <strong id="totalOrders">0</strong>
+        <small>Completed sales records</small>
+      </article>
+      <article class="kpi-card kpi-card-profit">
+        <span class="kpi-label">Total Profit</span>
+        <strong id="totalProfit">$0</strong>
+        <small>Net margin after order costs</small>
+      </article>
+      <article class="kpi-card kpi-card-aov">
+        <span class="kpi-label">Average Order Value</span>
+        <strong id="averageOrderValue">$0</strong>
+        <small>Revenue per completed order</small>
+      </article>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-grid" aria-label="Sales charts">
+      <article class="chart-panel chart-panel-wide">
+        <div class="panel-heading">
+          <h2>Monthly Sales</h2>
+          <span>Line Chart</span>
+        </div>
+        <div class="chart-frame">
+          <canvas id="monthlySalesChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-panel">
+        <div class="panel-heading">
+          <h2>Sales by Category</h2>
+          <span>Bar Chart</span>
+        </div>
+        <div class="chart-frame">
+          <canvas id="categorySalesChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-panel">
+        <div class="panel-heading">
+          <h2>Regional Sales</h2>
+          <span>Pie Chart</span>
+        </div>
+        <div class="chart-frame">
+          <canvas id="regionalSalesChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- Sales Data Table -->
+    <section class="table-panel" aria-labelledby="tableTitle">
+      <div class="panel-heading">
+        <h2 id="tableTitle">Sales Data</h2>
+        <span>50 Sample Records</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Region</th>
+              <th>Category</th>
+              <th>Customer</th>
+              <th>Sales</th>
+              <th>Profit</th>
+            </tr>
+          </thead>
+          <tbody id="salesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
